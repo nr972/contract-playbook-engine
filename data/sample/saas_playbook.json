@@ -1,0 +1,164 @@
+{
+  "name": "SaaS Customer Agreement Playbook",
+  "description": "Standard negotiation playbook for outbound SaaS subscription agreements where our company is the SaaS provider.",
+  "contract_type": "saas",
+  "entries": [
+    {
+      "clause_type": "indemnification",
+      "clause_display_name": "Indemnification",
+      "approved_position": "Provider indemnifies Customer for third-party claims arising from (a) infringement of intellectual property rights by the Service, and (b) Provider's gross negligence or willful misconduct. Customer indemnifies Provider for claims arising from Customer's use of the Service in violation of the Agreement or applicable law.",
+      "fallback_positions": [
+        "Mutual indemnification limited to IP infringement and gross negligence/willful misconduct, with each party responsible for claims arising from its own breach of the agreement.",
+        "Provider indemnifies for IP infringement only. No indemnification for gross negligence (rely on limitation of liability instead)."
+      ],
+      "red_lines": [
+        "Unlimited or uncapped indemnification obligations for Provider",
+        "Indemnification for Customer's consequential or indirect damages",
+        "Provider indemnification for Customer's regulatory non-compliance"
+      ],
+      "escalation_trigger": "Counterparty demands uncapped indemnification or indemnification for consequential damages. Escalate to VP Legal.",
+      "guidance_notes": "Our standard position limits indemnification to IP infringement and gross negligence. Push back firmly on any attempt to expand the scope. The fallback narrows to IP-only if needed."
+    },
+    {
+      "clause_type": "limitation_of_liability",
+      "clause_display_name": "Limitation of Liability",
+      "approved_position": "Neither party's aggregate liability under this Agreement shall exceed the total fees paid or payable by Customer in the twelve (12) months preceding the claim. Neither party shall be liable for indirect, incidental, special, consequential, or punitive damages. Exclusions apply to indemnification obligations, breach of confidentiality, and willful misconduct.",
+      "fallback_positions": [
+        "Cap at twenty-four (24) months of fees instead of twelve. Maintain consequential damages exclusion.",
+        "Cap at twelve (12) months of fees with a carve-out for data breach damages up to two times (2x) the annual fee amount."
+      ],
+      "red_lines": [
+        "Unlimited liability for Provider",
+        "No cap on consequential or indirect damages",
+        "Liability cap below six (6) months of fees"
+      ],
+      "escalation_trigger": "Counterparty requests unlimited liability or removal of consequential damages exclusion. Escalate to VP Legal.",
+      "guidance_notes": "The 12-month cap is our standard. We can flex to 24 months for strategic deals. Never agree to unlimited liability. The data breach carve-out at 2x is our maximum exposure."
+    },
+    {
+      "clause_type": "ip_ownership",
+      "clause_display_name": "Intellectual Property Ownership",
+      "approved_position": "Provider retains all right, title, and interest in and to the Service, including all intellectual property rights. Customer retains all rights in Customer Data. No rights are granted except as expressly set forth in this Agreement.",
+      "fallback_positions": [
+        "Provider retains IP in the Service. Customer receives a perpetual license to any custom configurations developed specifically for Customer, but not to the underlying Service IP."
+      ],
+      "red_lines": [
+        "Customer ownership of any Provider pre-existing IP or Service IP",
+        "Joint ownership of the Service or any component thereof",
+        "Work-for-hire designation for the Service or its components"
+      ],
+      "escalation_trigger": "Counterparty claims ownership or joint ownership of the Service or any component. Escalate immediately to General Counsel.",
+      "guidance_notes": "This is a firm position. Our Service IP is our core asset. Customer owns their data, we own our platform. The only flexibility is licensing custom configurations back to the customer."
+    },
+    {
+      "clause_type": "warranties",
+      "clause_display_name": "Warranties and Representations",
+      "approved_position": "Provider warrants that (a) the Service will perform materially in accordance with the applicable documentation during the subscription term, (b) Provider has the authority to enter into this Agreement, and (c) the Service will be provided in a professional and workmanlike manner. ALL OTHER WARRANTIES ARE DISCLAIMED, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.",
+      "fallback_positions": [
+        "Add a warranty that the Service will comply with applicable laws in Provider's jurisdiction. Maintain disclaimer of all other warranties.",
+        "Add a 30-day cure period for any warranty breach before Customer may exercise remedies."
+      ],
+      "red_lines": [
+        "Warranty of uninterrupted or error-free service",
+        "Warranty that the Service will meet Customer's specific business requirements",
+        "Warranty of compliance with laws in Customer's jurisdiction (outside our control)"
+      ],
+      "escalation_trigger": "Counterparty demands performance guarantees beyond material conformance with documentation. Escalate to VP Legal.",
+      "guidance_notes": "Our warranty is limited to material conformance with docs. We never warrant uninterrupted service or fitness for a particular purpose. The cure period fallback is a good negotiation tool."
+    },
+    {
+      "clause_type": "termination",
+      "clause_display_name": "Termination",
+      "approved_position": "Either party may terminate for material breach with thirty (30) days' written notice and opportunity to cure. Either party may terminate immediately upon the other party's insolvency. Customer may not terminate for convenience during the initial subscription term. Upon termination, Customer's access to the Service ceases and Provider will make Customer Data available for download for thirty (30) days.",
+      "fallback_positions": [
+        "Allow Customer termination for convenience with sixty (60) days' notice, but no refund of prepaid fees for the remaining term.",
+        "Allow Customer termination for convenience with ninety (90) days' notice and a pro-rata refund of prepaid fees for the remaining term."
+      ],
+      "red_lines": [
+        "Immediate termination for convenience by Customer with full refund",
+        "Termination rights that survive the initial subscription term without mutual agreement",
+        "No data portability period upon termination (Customer must have access to extract data)"
+      ],
+      "escalation_trigger": "Counterparty demands immediate termination for convenience with full refund. Escalate to VP Legal and Finance.",
+      "guidance_notes": "Our standard is no termination for convenience during the initial term. If we must concede, the 60-day no-refund option preserves revenue. The 90-day pro-rata is the maximum concession."
+    },
+    {
+      "clause_type": "data_protection",
+      "clause_display_name": "Data Protection and Privacy",
+      "approved_position": "Provider will process Customer Data in accordance with the Data Processing Addendum (DPA) attached hereto. Provider maintains industry-standard security measures including encryption at rest and in transit, access controls, and regular security assessments. Provider will notify Customer of any data breach within seventy-two (72) hours of discovery.",
+      "fallback_positions": [
+        "Reduce breach notification to forty-eight (48) hours. Maintain standard security measures.",
+        "Add annual SOC 2 Type II audit report availability upon Customer's request under NDA."
+      ],
+      "red_lines": [
+        "Breach notification shorter than twenty-four (24) hours (operationally infeasible)",
+        "Customer right to conduct on-site security audits without limitation",
+        "Provider liability for Customer's own data protection compliance obligations"
+      ],
+      "escalation_trigger": "Counterparty demands on-site audit rights or breach notification under 24 hours. Escalate to VP Legal and CISO.",
+      "guidance_notes": "72-hour breach notification is our standard and aligns with GDPR. We can flex to 48 hours. Never agree to less than 24 hours. SOC 2 reports are a good alternative to on-site audits."
+    },
+    {
+      "clause_type": "confidentiality",
+      "clause_display_name": "Confidentiality",
+      "approved_position": "Each party agrees to protect the other party's Confidential Information using at least the same degree of care it uses for its own confidential information, but no less than reasonable care. Confidentiality obligations survive for three (3) years after disclosure. Exceptions for information that is publicly available, independently developed, rightfully received from a third party, or required to be disclosed by law.",
+      "fallback_positions": [
+        "Extend survival period to five (5) years after disclosure.",
+        "Add mutual non-solicitation of employees during the term and for one (1) year thereafter."
+      ],
+      "red_lines": [
+        "Perpetual confidentiality obligations (must have a defined term)",
+        "Confidentiality obligations that restrict Provider from using general knowledge and experience gained during the engagement",
+        "No carve-out for legally compelled disclosure"
+      ],
+      "escalation_trigger": "Counterparty demands perpetual confidentiality or restrictions on Provider's use of general knowledge. Escalate to VP Legal.",
+      "guidance_notes": "3-year survival is standard. 5 years is our maximum. Always ensure the exceptions are included — especially the legally compelled disclosure carve-out."
+    },
+    {
+      "clause_type": "governing_law",
+      "clause_display_name": "Governing Law and Dispute Resolution",
+      "approved_position": "This Agreement shall be governed by the laws of the State of Delaware without regard to conflict of laws principles. Any dispute shall be resolved exclusively in the state or federal courts located in Wilmington, Delaware.",
+      "fallback_positions": [
+        "Governing law of the State of New York with exclusive jurisdiction in New York County.",
+        "Governing law of the Customer's state, provided it is a U.S. jurisdiction, with disputes resolved by binding arbitration under AAA Commercial Rules."
+      ],
+      "red_lines": [
+        "Governing law of a non-U.S. jurisdiction",
+        "Mandatory arbitration in a jurisdiction where Provider has no presence",
+        "Jury trial waiver removal (we always include jury trial waiver)"
+      ],
+      "escalation_trigger": "Counterparty insists on non-U.S. governing law or non-U.S. arbitration venue. Escalate to General Counsel.",
+      "guidance_notes": "Delaware is our preferred jurisdiction. New York is acceptable. We can flex to other U.S. states if needed but prefer arbitration in those cases. Never accept non-U.S. governing law."
+    },
+    {
+      "clause_type": "assignment",
+      "clause_display_name": "Assignment",
+      "approved_position": "Neither party may assign this Agreement without the prior written consent of the other party, except that either party may assign without consent in connection with a merger, acquisition, or sale of all or substantially all of its assets. Any attempted assignment in violation of this section is void.",
+      "fallback_positions": [
+        "Provider may assign without consent for any corporate restructuring. Customer assignment requires consent except for M&A."
+      ],
+      "red_lines": [
+        "Unrestricted assignment rights for Customer (creates credit and relationship risk)",
+        "Prohibition on Provider assignment in connection with M&A (restricts corporate flexibility)"
+      ],
+      "escalation_trigger": "Counterparty demands unrestricted assignment rights or prohibits Provider assignment in M&A. Escalate to VP Legal.",
+      "guidance_notes": "Mutual consent with M&A exception is standard and fair. We need the M&A exception to preserve corporate flexibility. Push back on asymmetric assignment rights."
+    },
+    {
+      "clause_type": "insurance",
+      "clause_display_name": "Insurance",
+      "approved_position": "Provider maintains (a) Commercial General Liability insurance of at least $1,000,000 per occurrence, (b) Professional Liability / Errors & Omissions insurance of at least $2,000,000 per occurrence, and (c) Cyber Liability insurance of at least $5,000,000 per occurrence. Provider will provide certificates of insurance upon request.",
+      "fallback_positions": [
+        "Reduce Cyber Liability minimum to $3,000,000 per occurrence. Maintain all other coverages.",
+        "Add Workers' Compensation insurance as required by applicable law."
+      ],
+      "red_lines": [
+        "Insurance requirements exceeding $10,000,000 for any single coverage",
+        "Requirement to name Customer as additional insured on all policies (only CGL is standard)",
+        "Requirement to maintain insurance for more than three (3) years after termination"
+      ],
+      "escalation_trigger": "Counterparty demands coverage amounts exceeding our policy limits or non-standard additional insured status. Escalate to VP Legal and CFO.",
+      "guidance_notes": "Our current coverage meets the approved position. Verify with CFO before agreeing to any increases. Additional insured status is standard for CGL only."
+    }
+  ]
+}

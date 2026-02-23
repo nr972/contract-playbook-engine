@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deviation Report — {{ contract_filename }}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a2e; background: #f8f9fa; line-height: 1.6; }
+        .container { max-width: 960px; margin: 0 auto; padding: 24px; }
+
+        /* Header */
+        .header { background: #1a1a2e; color: #fff; padding: 32px; border-radius: 8px 8px 0 0; }
+        .header h1 { font-size: 24px; margin-bottom: 8px; }
+        .header .meta { font-size: 14px; color: #a0a0b8; }
+        .header .meta span { margin-right: 24px; }
+
+        /* Overall risk badge */
+        .risk-badge { display: inline-block; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .risk-badge.green { background: #d4edda; color: #155724; }
+        .risk-badge.yellow { background: #fff3cd; color: #856404; }
+        .risk-badge.red { background: #f8d7da; color: #721c24; }
+
+        /* Summary section */
+        .summary { background: #fff; padding: 24px; border: 1px solid #dee2e6; border-top: none; }
+        .summary h2 { font-size: 18px; margin-bottom: 12px; }
+        .summary p { color: #495057; }
+
+        /* Deviation table */
+        .table-section { background: #fff; padding: 24px; border: 1px solid #dee2e6; border-top: none; }
+        .table-section h2 { font-size: 18px; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f1f3f5; text-align: left; padding: 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: #495057; border-bottom: 2px solid #dee2e6; }
+        td { padding: 12px; border-bottom: 1px solid #e9ecef; vertical-align: top; }
+        tr:hover { background: #f8f9fa; }
+
+        /* Risk indicators */
+        .risk-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+        .risk-dot.green { background: #28a745; }
+        .risk-dot.yellow { background: #ffc107; }
+        .risk-dot.red { background: #dc3545; }
+        .risk-label { font-weight: 600; font-size: 13px; text-transform: uppercase; }
+        .risk-label.green { color: #155724; }
+        .risk-label.yellow { color: #856404; }
+        .risk-label.red { color: #721c24; }
+
+        /* Tags */
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-left: 4px; }
+        .tag.red-line { background: #f8d7da; color: #721c24; }
+        .tag.escalation { background: #cce5ff; color: #004085; }
+
+        /* Detail sections */
+        .detail-section { background: #fff; padding: 24px; border: 1px solid #dee2e6; border-top: none; margin-top: 16px; border-radius: 0 0 8px 8px; }
+        .clause-detail { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e9ecef; }
+        .clause-detail:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .clause-detail h3 { font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .clause-detail .subsection { margin-bottom: 12px; }
+        .clause-detail .subsection h4 { font-size: 13px; color: #6c757d; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .clause-detail .subsection p { color: #212529; font-size: 14px; }
+        .clause-detail .reasoning { background: #f8f9fa; padding: 12px; border-radius: 4px; font-size: 14px; color: #495057; }
+        .fallback-box { background: #e8f5e9; padding: 12px; border-radius: 4px; border-left: 4px solid #28a745; }
+        .fallback-box h4 { color: #155724; }
+
+        /* Footer */
+        .footer { padding: 24px; text-align: center; color: #6c757d; font-size: 12px; margin-top: 32px; }
+
+        @media print {
+            body { background: #fff; }
+            .container { max-width: 100%; padding: 0; }
+            .header { background: #1a1a2e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .risk-dot, .risk-badge, .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Contract Deviation Report</h1>
+            <div class="meta">
+                <span>Contract: <strong>{{ contract_filename }}</strong></span>
+                <span>Playbook: <strong>{{ playbook_name }}</strong></span>
+                <span>Date: <strong>{{ analysis_date }}</strong></span>
+            </div>
+            <div style="margin-top: 16px;">
+                Overall Risk: <span class="risk-badge {{ overall_risk_tier }}">{{ overall_risk_tier | upper }}</span>
+            </div>
+        </div>
+
+        <!-- Executive Summary -->
+        <div class="summary">
+            <h2>Executive Summary</h2>
+            <p>{{ summary }}</p>
+        </div>
+
+        <!-- Deviation Overview Table -->
+        <div class="table-section">
+            <h2>Deviation Overview</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Clause</th>
+                        <th>Risk</th>
+                        <th>Deviation</th>
+                        <th>Flags</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in deviations %}
+                    <tr>
+                        <td><strong>{{ d.clause_type | replace("_", " ") | title }}</strong></td>
+                        <td>
+                            <span class="risk-dot {{ d.risk_tier }}"></span>
+                            <span class="risk-label {{ d.risk_tier }}">{{ d.risk_tier | upper }}</span>
+                        </td>
+                        <td>{{ d.deviation_summary }}</td>
+                        <td>
+                            {% if d.is_red_line_violation %}<span class="tag red-line">RED LINE</span>{% endif %}
+                            {% if d.requires_escalation %}<span class="tag escalation">ESCALATE</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Detailed Analysis -->
+        <div class="detail-section">
+            <h2>Detailed Analysis</h2>
+            {% for d in deviations %}
+            <div class="clause-detail">
+                <h3>
+                    <span class="risk-dot {{ d.risk_tier }}"></span>
+                    {{ d.clause_type | replace("_", " ") | title }}
+                    {% if d.is_red_line_violation %}<span class="tag red-line">RED LINE</span>{% endif %}
+                    {% if d.requires_escalation %}<span class="tag escalation">ESCALATE</span>{% endif %}
+                </h3>
+
+                <div class="subsection">
+                    <h4>Contract Says</h4>
+                    <p>{{ d.contract_position }}</p>
+                </div>
+
+                <div class="subsection">
+                    <h4>Playbook Requires</h4>
+                    <p>{{ d.playbook_position }}</p>
+                </div>
+
+                {% if d.suggested_fallback %}
+                <div class="subsection">
+                    <div class="fallback-box">
+                        <h4>Suggested Fallback</h4>
+                        <p>{{ d.suggested_fallback }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="subsection">
+                    <div class="reasoning">
+                        <h4>Analysis</h4>
+                        <p>{{ d.reasoning }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>This report was generated by an AI-assisted contract analysis tool. It is intended to support, not replace, professional legal review. All assessments should be verified by qualified legal counsel before taking action.</p>
+            <p style="margin-top: 8px;">Generated by Contract Playbook Enforcement Engine</p>
+        </div>
+    </div>
+</body>
+</html>

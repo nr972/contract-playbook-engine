@@ -1,0 +1,166 @@
+{
+  "name": "Vendor Agreement Playbook",
+  "description": "Standard negotiation playbook for inbound vendor/procurement agreements where our company is the customer purchasing goods or services.",
+  "contract_type": "vendor",
+  "entries": [
+    {
+      "clause_type": "indemnification",
+      "clause_display_name": "Indemnification",
+      "approved_position": "Vendor shall indemnify, defend, and hold harmless Customer and its officers, directors, and employees from and against any third-party claims arising from (a) Vendor's breach of the Agreement, (b) Vendor's negligence or willful misconduct, (c) infringement of intellectual property rights by the deliverables, and (d) Vendor's violation of applicable law. Customer indemnifies Vendor for claims arising from Customer's gross negligence or willful misconduct.",
+      "fallback_positions": [
+        "Mutual indemnification for breach, negligence, and IP infringement. Each party indemnifies for its own acts.",
+        "Vendor indemnifies for IP infringement and willful misconduct only. Mutual indemnification for breach."
+      ],
+      "red_lines": [
+        "No Vendor indemnification for IP infringement of deliverables",
+        "Customer indemnification obligations broader than Vendor's",
+        "Indemnification subject to the limitation of liability cap (must be carved out or uncapped)"
+      ],
+      "escalation_trigger": "Vendor refuses any IP indemnification or demands asymmetrically broad Customer indemnification. Escalate to VP Legal.",
+      "guidance_notes": "As the customer, we need strong IP indemnification from the vendor. This is non-negotiable for any vendor providing software or technology. We can accept mutual indemnification for breach as a fallback."
+    },
+    {
+      "clause_type": "limitation_of_liability",
+      "clause_display_name": "Limitation of Liability",
+      "approved_position": "Vendor's aggregate liability shall not be less than two times (2x) the total fees paid or payable under this Agreement. Neither party shall be liable for indirect, incidental, special, or consequential damages, except that this exclusion shall not apply to (a) Vendor's indemnification obligations, (b) breach of confidentiality, or (c) willful misconduct.",
+      "fallback_positions": [
+        "Vendor's aggregate liability capped at one times (1x) the total fees paid or payable, with carve-outs for indemnification and breach of confidentiality.",
+        "Mutual cap at one times (1x) annual fees. Maintain carve-outs for indemnification, confidentiality breach, and willful misconduct."
+      ],
+      "red_lines": [
+        "Vendor liability cap below the total fees paid under the Agreement",
+        "Exclusion of consequential damages that applies to Vendor's indemnification obligations",
+        "Limitation of liability that applies to Vendor's willful misconduct or fraud"
+      ],
+      "escalation_trigger": "Vendor proposes a cap below total fees paid or seeks to limit liability for willful misconduct. Escalate to VP Legal.",
+      "guidance_notes": "As the customer, we want the highest cap we can get from the vendor. 2x is ideal; 1x is acceptable. Never accept a cap below total fees paid. Carve-outs for indemnification and confidentiality are critical."
+    },
+    {
+      "clause_type": "ip_ownership",
+      "clause_display_name": "Intellectual Property Ownership",
+      "approved_position": "All deliverables and work product created by Vendor specifically for Customer under this Agreement shall be owned by Customer as work-for-hire. To the extent any deliverable does not qualify as work-for-hire, Vendor hereby assigns all right, title, and interest to Customer. Vendor retains ownership of its pre-existing intellectual property and grants Customer a perpetual, irrevocable, royalty-free license to use such pre-existing IP as incorporated in the deliverables.",
+      "fallback_positions": [
+        "Customer receives an exclusive, perpetual, irrevocable license to all deliverables (instead of ownership). Vendor may not license the same deliverables to Customer's direct competitors.",
+        "Customer owns custom deliverables. Vendor retains ownership of tools and methodologies with a broad license to Customer."
+      ],
+      "red_lines": [
+        "Vendor retains ownership of custom deliverables created specifically for Customer",
+        "License to deliverables that is revocable or terminates with the Agreement",
+        "No license or rights to Vendor pre-existing IP incorporated in deliverables"
+      ],
+      "escalation_trigger": "Vendor refuses to assign ownership of custom deliverables or grant perpetual license. Escalate to General Counsel.",
+      "guidance_notes": "For custom work, we want ownership. For vendor products/platforms, we accept a license. The key distinction is whether the deliverable was created specifically for us. Pre-existing IP always stays with the vendor, but we need a perpetual license."
+    },
+    {
+      "clause_type": "warranties",
+      "clause_display_name": "Warranties and Representations",
+      "approved_position": "Vendor warrants that (a) all services will be performed in a professional and workmanlike manner by qualified personnel, (b) deliverables will conform to the specifications and requirements in the applicable SOW, (c) Vendor has the right and authority to enter into this Agreement and perform its obligations, and (d) the deliverables will not infringe any third-party intellectual property rights.",
+      "fallback_positions": [
+        "Remove the non-infringement warranty (rely on IP indemnification instead). Maintain all other warranties.",
+        "Add a 90-day warranty period for deliverables during which Vendor must correct any non-conformities at no additional cost."
+      ],
+      "red_lines": [
+        "Disclaimer of all warranties (as-is delivery)",
+        "No warranty of conformance to specifications",
+        "Warranty period shorter than 30 days"
+      ],
+      "escalation_trigger": "Vendor attempts to disclaim all warranties or deliver on an as-is basis. Escalate to VP Legal and business owner.",
+      "guidance_notes": "As the customer, we need robust warranties. The professional/workmanlike and conformance-to-spec warranties are essential. Non-infringement warranty is ideal but can be traded for strong IP indemnification."
+    },
+    {
+      "clause_type": "termination",
+      "clause_display_name": "Termination",
+      "approved_position": "Customer may terminate for convenience upon thirty (30) days' written notice, paying only for services performed through the termination date. Either party may terminate for material breach with thirty (30) days' written notice and opportunity to cure. Customer may terminate immediately if Vendor experiences a change of control or insolvency event.",
+      "fallback_positions": [
+        "Customer termination for convenience with sixty (60) days' notice. Payment for services performed plus reasonable wind-down costs.",
+        "Mutual termination for convenience with sixty (60) days' notice. Payment for services performed through termination date only."
+      ],
+      "red_lines": [
+        "No Customer right to terminate for convenience",
+        "Termination fees or penalties exceeding the value of unperformed services",
+        "Vendor right to terminate for convenience without Customer having the same right"
+      ],
+      "escalation_trigger": "Vendor refuses termination for convenience or demands termination fees exceeding unperformed services. Escalate to VP Legal and Procurement.",
+      "guidance_notes": "Termination for convenience is critical for us as the customer. We must maintain flexibility. We can accept reasonable wind-down costs but never liquidated damages or penalties for early termination."
+    },
+    {
+      "clause_type": "data_protection",
+      "clause_display_name": "Data Protection and Privacy",
+      "approved_position": "Vendor shall process Customer Data only as directed by Customer and in accordance with the DPA. Vendor shall implement and maintain security measures at least as protective as industry standards (SOC 2 Type II or equivalent). Vendor shall notify Customer of any security incident within twenty-four (24) hours of discovery. Upon termination, Vendor shall return or destroy all Customer Data at Customer's election.",
+      "fallback_positions": [
+        "Extend breach notification to forty-eight (48) hours. Require annual security assessment reports instead of SOC 2.",
+        "Accept ISO 27001 certification as equivalent to SOC 2. Maintain 24-hour breach notification."
+      ],
+      "red_lines": [
+        "Breach notification longer than seventy-two (72) hours",
+        "No obligation to return or destroy Customer Data upon termination",
+        "Vendor right to use Customer Data for its own purposes (analytics, training, benchmarking)"
+      ],
+      "escalation_trigger": "Vendor refuses to commit to breach notification within 72 hours or claims right to use Customer Data for own purposes. Escalate to VP Legal and CISO.",
+      "guidance_notes": "As the customer, we need strong data protection from our vendors. 24-hour breach notification is ideal, 72 hours is our floor. SOC 2 Type II is preferred; ISO 27001 is acceptable. Data return/destruction upon termination is non-negotiable."
+    },
+    {
+      "clause_type": "confidentiality",
+      "clause_display_name": "Confidentiality",
+      "approved_position": "Vendor shall protect Customer's Confidential Information using at least the same degree of care it uses for its own confidential information, but no less than reasonable care. Vendor shall limit access to Confidential Information to personnel with a need to know. Confidentiality obligations survive for five (5) years after disclosure. Standard exceptions apply.",
+      "fallback_positions": [
+        "Reduce survival period to three (3) years. Maintain all other terms.",
+        "Accept mutual confidentiality obligations with three (3) year survival, provided Vendor's obligations are no less protective than Customer's."
+      ],
+      "red_lines": [
+        "Confidentiality survival period less than two (2) years",
+        "No obligation to limit access to need-to-know personnel",
+        "Vendor right to disclose Customer Confidential Information to affiliates without restriction"
+      ],
+      "escalation_trigger": "Vendor refuses confidentiality obligations or demands survival period under 2 years. Escalate to VP Legal.",
+      "guidance_notes": "5-year survival is our preferred position. 3 years is acceptable. The need-to-know restriction and standard exceptions are important safeguards. Mutual obligations are fair as long as they are symmetric."
+    },
+    {
+      "clause_type": "governing_law",
+      "clause_display_name": "Governing Law and Dispute Resolution",
+      "approved_position": "This Agreement shall be governed by the laws of the State of Delaware without regard to conflict of laws principles. Disputes shall be resolved exclusively in the state or federal courts located in Wilmington, Delaware.",
+      "fallback_positions": [
+        "Governing law of the State of New York with exclusive jurisdiction in New York County.",
+        "Governing law of Vendor's state (if U.S.) with disputes resolved by binding arbitration under AAA Commercial Rules in a mutually agreed neutral location."
+      ],
+      "red_lines": [
+        "Governing law of a non-U.S. jurisdiction",
+        "Mandatory arbitration in Vendor's home jurisdiction with no neutral alternative",
+        "Removal of jury trial waiver"
+      ],
+      "escalation_trigger": "Vendor insists on non-U.S. governing law or unilateral choice of arbitration venue. Escalate to General Counsel.",
+      "guidance_notes": "Same position as our SaaS playbook — Delaware preferred, New York acceptable. For vendor agreements, we may need to be more flexible on venue but never on governing law jurisdiction (must be U.S.)."
+    },
+    {
+      "clause_type": "assignment",
+      "clause_display_name": "Assignment",
+      "approved_position": "Neither party may assign this Agreement without the prior written consent of the other party, not to be unreasonably withheld. Either party may assign without consent in connection with a merger, acquisition, or sale of all or substantially all of its assets, provided the assignee assumes all obligations under this Agreement.",
+      "fallback_positions": [
+        "Customer may assign without consent for any corporate restructuring. Vendor assignment requires consent except for M&A.",
+        "Consent required for all assignments, including M&A, but consent shall not be unreasonably withheld or delayed."
+      ],
+      "red_lines": [
+        "Vendor right to assign without consent to any entity (creates risk of unvetted vendor relationship)",
+        "Assignment provisions that do not require the assignee to assume all obligations"
+      ],
+      "escalation_trigger": "Vendor demands unrestricted assignment rights. Escalate to VP Legal and Procurement.",
+      "guidance_notes": "We want to ensure our vendor relationship stays with a known, vetted entity. The M&A exception is standard, but we need the assignee to assume all obligations. As the customer, we want broader assignment flexibility for ourselves."
+    },
+    {
+      "clause_type": "insurance",
+      "clause_display_name": "Insurance",
+      "approved_position": "Vendor shall maintain (a) Commercial General Liability insurance of at least $1,000,000 per occurrence and $2,000,000 aggregate, (b) Professional Liability / E&O insurance of at least $2,000,000 per occurrence, (c) Workers' Compensation as required by law, and (d) Cyber Liability insurance of at least $5,000,000 per occurrence if Vendor processes Customer Data. Vendor shall name Customer as additional insured on CGL policy and provide 30 days' notice of cancellation.",
+      "fallback_positions": [
+        "Reduce Cyber Liability minimum to $2,000,000 for vendors that process limited Customer Data.",
+        "Accept Vendor's existing coverage levels if within 80% of required minimums, with a commitment to increase at next renewal."
+      ],
+      "red_lines": [
+        "No insurance requirements at all",
+        "Cyber Liability insurance below $1,000,000 for vendors processing Customer Data",
+        "No additional insured status on CGL policy"
+      ],
+      "escalation_trigger": "Vendor has no insurance or coverage significantly below minimums. Escalate to VP Legal and Risk Management.",
+      "guidance_notes": "Insurance requirements should be proportionate to the risk. For vendors processing sensitive Customer Data, Cyber Liability is critical. The 80% threshold fallback gives flexibility for smaller vendors while maintaining minimum protection."
+    }
+  ]
+}

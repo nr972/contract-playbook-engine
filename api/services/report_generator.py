@@ -1,0 +1,161 @@
+"""Generate deviation reports in HTML and Word formats."""
+
+from io import BytesIO
+from pathlib import Path
+
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Inches, Pt, RGBColor
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+TEMPLATES_DIR = Path(__file__).resolve().parent.parent / "templates"
+
+_jinja_env = Environment(
+    loader=FileSystemLoader(str(TEMPLATES_DIR)),
+    autoescape=select_autoescape(["html"]),
+)
+
+
+def generate_html_report(
+    *,
+    contract_filename: str,
+    playbook_name: str,
+    analysis_date: str,
+    overall_risk_tier: str,
+    summary: str,
+    deviations: list[dict],
+) -> str:
+    """Generate an HTML deviation report."""
+    template = _jinja_env.get_template("report.html")
+    return template.render(
+        contract_filename=contract_filename,
+        playbook_name=playbook_name,
+        analysis_date=analysis_date,
+        overall_risk_tier=overall_risk_tier,
+        summary=summary,
+        deviations=deviations,
+    )
+
+
+# --- Word report generation ---
+
+_RISK_COLORS = {
+    "green": RGBColor(21, 87, 36),
+    "yellow": RGBColor(133, 100, 4),
+    "red": RGBColor(114, 28, 36),
+}
+
+
+def _add_styled_paragraph(doc: Document, text: str, bold: bool = False, size: int = 11, color: RGBColor | None = None) -> None:
+    p = doc.add_paragraph()
+    run = p.add_run(text)
+    run.bold = bold
+    run.font.size = Pt(size)
+    if color:
+        run.font.color.rgb = color
+
+
+def generate_word_report(
+    *,
+    contract_filename: str,
+    playbook_name: str,
+    analysis_date: str,
+    overall_risk_tier: str,
+    summary: str,
+    deviations: list[dict],
+) -> bytes:
+    """Generate a Word (.docx) deviation report. Returns the file bytes."""
+    doc = Document()
+
+    # Title
+    title = doc.add_heading("Contract Deviation Report", level=0)
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+    # Metadata
+    _add_styled_paragraph(doc, f"Contract: {contract_filename}", bold=True)
+    _add_styled_paragraph(doc, f"Playbook: {playbook_name}", bold=True)
+    _add_styled_paragraph(doc, f"Date: {analysis_date}", bold=True)
+
+    risk_color = _RISK_COLORS.get(overall_risk_tier, RGBColor(0, 0, 0))
+    p = doc.add_paragraph()
+    run = p.add_run("Overall Risk: ")
+    run.bold = True
+    run.font.size = Pt(12)
+    run = p.add_run(overall_risk_tier.upper())
+    run.bold = True
+    run.font.size = Pt(14)
+    run.font.color.rgb = risk_color
+
+    # Executive Summary
+    doc.add_heading("Executive Summary", level=1)
+    doc.add_paragraph(summary)
+
+    # Deviation Overview
+    doc.add_heading("Deviation Overview", level=1)
+
+    if deviations:
+        table = doc.add_table(rows=1, cols=4)
+        table.style = "Light Grid Accent 1"
+        headers = table.rows[0].cells
+        headers[0].text = "Clause"
+        headers[1].text = "Risk"
+        headers[2].text = "Deviation"
+        headers[3].text = "Flags"
+
+        for d in deviations:
+            row = table.add_row().cells
+            row[0].text = d.get("clause_type", "").replace("_", " ").title()
+            row[1].text = d.get("risk_tier", "").upper()
+            row[2].text = d.get("deviation_summary", "")
+            flags = []
+            if d.get("is_red_line_violation"):
+                flags.append("RED LINE")
+            if d.get("requires_escalation"):
+                flags.append("ESCALATE")
+            row[3].text = ", ".join(flags) if flags else ""
+
+    # Detailed Analysis
+    doc.add_heading("Detailed Analysis", level=1)
+
+    for d in deviations:
+        clause_name = d.get("clause_type", "").replace("_", " ").title()
+        risk = d.get("risk_tier", "yellow")
+        risk_color = _RISK_COLORS.get(risk, RGBColor(0, 0, 0))
+
+        heading = doc.add_heading(level=2)
+        run = heading.add_run(f"{clause_name} ")
+        run = heading.add_run(f"[{risk.upper()}]")
+        run.font.color.rgb = risk_color
+
+        if d.get("is_red_line_violation"):
+            _add_styled_paragraph(doc, "RED LINE VIOLATION", bold=True, color=RGBColor(114, 28, 36))
+        if d.get("requires_escalation"):
+            _add_styled_paragraph(doc, "ESCALATION REQUIRED", bold=True, color=RGBColor(0, 64, 133))
+
+        _add_styled_paragraph(doc, "Contract Says:", bold=True)
+        doc.add_paragraph(d.get("contract_position", ""))
+
+        _add_styled_paragraph(doc, "Playbook Requires:", bold=True)
+        doc.add_paragraph(d.get("playbook_position", ""))
+
+        if d.get("suggested_fallback"):
+            _add_styled_paragraph(doc, "Suggested Fallback:", bold=True, color=RGBColor(21, 87, 36))
+            doc.add_paragraph(d.get("suggested_fallback", ""))
+
+        _add_styled_paragraph(doc, "Analysis:", bold=True)
+        doc.add_paragraph(d.get("reasoning", ""))
+
+    # Footer/Disclaimer
+    doc.add_paragraph("")
+    disclaimer = doc.add_paragraph()
+    run = disclaimer.add_run(
+        "This report was generated by an AI-assisted contract analysis tool. "
+        "It is intended to support, not replace, professional legal review. "
+        "All assessments should be verified by qualified legal counsel before taking action."
+    )
+    run.font.size = Pt(9)
+    run.font.color.rgb = RGBColor(108, 117, 125)
+
+    buf = BytesIO()
+    doc.save(buf)
+    return buf.getvalue()

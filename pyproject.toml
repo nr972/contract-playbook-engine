@@ -1,0 +1,38 @@
+[project]
+name = "contract-playbook-engine"
+version = "0.1.0"
+description = "A tool that reviews incoming contracts against your negotiation playbook, flags deviations, and generates risk-tiered deviation reports."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sqlalchemy>=2.0.0",
+    "pydantic>=2.0.0",
+    "python-docx>=1.1.0",
+    "anthropic>=0.40.0",
+    "jinja2>=3.1.0",
+    "python-multipart>=0.0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+    "pytest-asyncio>=0.24.0",
+]
+frontend = [
+    "streamlit>=1.40.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["api*"]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
