@@ -10,6 +10,7 @@ A tool that ingests a company's contract negotiation playbook (approved position
 - Built after the NDA Generator (Project #11, the quick-win foundation)
 - See `PORTFOLIO_STANDARDS.md` for cross-portfolio standards (required files, README structure, deployment patterns, lessons learned)
 - All portfolio standards apply to this project
+- **MIT License.** The copyright line in the LICENSE file must read: `Copyright (c) 2026 Noam Raz and Pleasant Secret Labs`.
 
 ## Architecture
 
