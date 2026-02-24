@@ -30,7 +30,7 @@ call .venv\Scripts\activate.bat
 REM Install dependencies
 if not exist ".venv\.deps_installed" (
     echo Installing dependencies...
-    pip install -q -e ".[dev,frontend]"
+    pip install -q -e ".[dev]"
     echo. > .venv\.deps_installed
 )
 

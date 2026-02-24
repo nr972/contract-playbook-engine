@@ -54,7 +54,7 @@ source .venv/bin/activate
 # Install dependencies
 if [ ! -f ".venv/.deps_installed" ] || [ "pyproject.toml" -nt ".venv/.deps_installed" ]; then
     echo "Installing dependencies..."
-    pip install -q -e ".[dev,frontend]"
+    pip install -q -e ".[dev]"
     touch .venv/.deps_installed
 fi
 
