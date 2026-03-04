@@ -47,7 +47,7 @@ REM Start API in background
 start /b uvicorn api.main:app --host 0.0.0.0 --port 8000
 
 REM Start Streamlit in background
-start /b streamlit run frontend/app.py --server.port 8501 --server.headless true --browser.gatherUsageStats false
+start /b streamlit run cpe_frontend/app.py --server.port 8501 --server.headless true --browser.gatherUsageStats false
 
 REM Open browser
 timeout /t 3 /nobreak >nul

@@ -104,7 +104,7 @@ contract-playbook-engine/
 │   │   └── report_generator.py
 │   └── templates/
 │       └── report.html         # Jinja2 report template
-├── frontend/
+├── cpe_frontend/
 │   └── app.py                  # Streamlit UI
 ├── data/sample/                # Sample playbooks and contracts
 ├── tests/                      # pytest tests

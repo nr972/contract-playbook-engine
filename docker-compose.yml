@@ -23,7 +23,7 @@ services:
     env_file:
       - .env
     command: >
-      streamlit run frontend/app.py
+      streamlit run cpe_frontend/app.py
       --server.port 8501
       --server.headless true
       --browser.gatherUsageStats false

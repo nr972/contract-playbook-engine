@@ -83,7 +83,7 @@ uvicorn api.main:app --host 0.0.0.0 --port 8000 &
 API_PID=$!
 
 # Start Streamlit
-streamlit run frontend/app.py --server.port 8501 --server.headless true --browser.gatherUsageStats false &
+streamlit run cpe_frontend/app.py --server.port 8501 --server.headless true --browser.gatherUsageStats false &
 FRONTEND_PID=$!
 
 # Open browser (after short delay)

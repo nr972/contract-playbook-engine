@@ -63,7 +63,7 @@ contract-playbook-engine/
 │   ├── schemas/            # Pydantic request/response schemas
 │   ├── services/           # Business logic (playbook comparison, LLM calls, report generation)
 │   └── dependencies.py     # FastAPI dependency injection (DB sessions, etc.)
-├── frontend/               # Streamlit app
+├── cpe_frontend/               # Streamlit app
 │   └── app.py
 ├── data/
 │   ├── sample/             # Synthetic sample playbooks and contracts
@@ -87,7 +87,7 @@ contract-playbook-engine/
 ## Commands
 
 - **Run API:** `uvicorn api.main:app --reload --port 8000`
-- **Run frontend:** `streamlit run frontend/app.py --server.port 8501`
+- **Run frontend:** `streamlit run cpe_frontend/app.py --server.port 8501`
 - **Run tests:** `pytest tests/`
 - **Run all (dev):** `./start.sh`
 - **Docker:** `docker compose up`
